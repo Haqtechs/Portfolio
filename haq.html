@@ -1,0 +1,777 @@
+<!DOCTYPE http://localhost:8080/haq.html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The complete chronicle of Abdulhaq AbdulGaniy Opeyemi - Nigeria's youngest programming prodigy">
+  <title>THYWIZARD | The Complete Chronicle</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #00d9ff;
+      --secondary: #7c3aed;
+      --dark: #0a0a0f;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --text: #e4e4e7;
+      --text-dim: #a1a1aa;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Animated background particles */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--text-dim);
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease 0.2s backwards;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--text);
+      max-width: 600px;
+      animation: fadeInUp 1s ease 0.4s backwards;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      animation: bounce 2s infinite;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-header p {
+      color: var(--text-dim);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 40px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0, 217, 255, 0.2);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    .card strong {
+      color: var(--primary);
+    }
+
+    .card em {
+      color: var(--secondary);
+      font-style: italic;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 50px;
+      padding-left: 30px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -46px;
+      top: 5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 20px var(--primary);
+    }
+
+    .timeline-item h3 {
+      color: var(--primary);
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+    }
+
+    .timeline-item .year {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 60px 0;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    /* Achievements */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .achievement {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .achievement:hover {
+      transform: translateX(10px);
+    }
+
+    .achievement-icon {
+      font-size: 2.5rem;
+      min-width: 50px;
+    }
+
+    .achievement-content h4 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .achievement-content p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      margin: 80px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .photo-card {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0, 217, 255, 0.3);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    /* Secret Section */
+    .secret-box {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(0, 217, 255, 0.2));
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 60px 0;
+      text-align: center;
+    }
+
+    .secret-box summary {
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--primary);
+      list-style: none;
+      user-select: none;
+    }
+
+    .secret-box summary::after {
+      content: ' 🔒';
+    }
+
+    .secret-box[open] summary::after {
+      content: ' 🔓';
+    }
+
+    .secret-content {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-dim);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer p {
+      margin-bottom: 15px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 40px 15px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+
+      .timeline {
+        padding-left: 25px;
+      }
+
+      .timeline-item {
+        padding-left: 20px;
+      }
+
+      .stats-grid {
+        gap: 20px;
+      }
+
+      .achievement-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 class="hero-title">THYWIZARD</h1>
+    <p class="hero-subtitle">Abdulhaq AbdulGaniy Opeyemi</p>
+    <p class="hero-tagline">
+      The chronicle of Nigeria's youngest programming prodigy — a journey of brilliance, 
+      discipline, and extraordinary innovation.
+    </p>
+    <div class="scroll-indicator">↓ Scroll to explore</div>
+  </section>
+
+  <!-- Preview Section -->
+  <div class="container">
+    <div class="card">
+      <h3>The Preview</h3>
+      <p>
+        Abdulhaq AbdulGaniy Opeyemi is a young Nigerian innovator born in Lagos State, Nigeria, on July 15th, 2009. 
+        From an exceptionally tender age, he displayed intellectual brilliance that set him apart from his peers. 
+        His hunger for knowledge was insatiable, his discipline unwavering, and his focus razor-sharp.
+      </p>
+      <p>
+        By the age of 15, he had already built his first functional project. By 16, his portfolio included 
+        groundbreaking digital products: <strong>HAQPAY</strong>, a fintech application; <strong>Cruise World</strong>, 
+        a social media platform; and numerous other remarkable tools that showcased his technical mastery and innovative spirit.
+      </p>
+      <p>
+        He holds the distinction of being one of Nigeria's youngest programmers to be recognized with prestigious awards 
+        for innovation and contribution to the tech ecosystem. His journey is not just a story of talent—it is a testament 
+        to dedication, resilience, and the power of self-belief.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">15</div>
+        <div class="stat-label">Age at First Project</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">16</div>
+        <div class="stat-label">University Admission Age</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">WAEC Distinctions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <section class="section-header">
+      <h2>The Journey</h2>
+      <p>A chronological exploration of the life and achievements of THYWIZARD</p>
+    </section>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="year">2009</span>
+        <h3>Birth & Early Childhood</h3>
+        <p>
+          Born on July 15th, 2009, Abdulhaq grew up in Lagos State, Nigeria. His childhood was quiet, structured, 
+          and heavily book-oriented. He spent most of his formative years indoors, attending his parents' school 
+          throughout his early education.
+        </p>
+        <p>
+          Though he harbored a deep passion for football—his favorite sport—he was rarely allowed to play with his peers. 
+          This earned him the nickname <em>"ọ̀mọ̀ get inside"</em> (the child who stays inside) among his classmates. 
+          What began as mockery would later be understood as a sign of extraordinary focus and discipline.
+        </p>
+        <p>
+          Despite being unable to play football due to limited exposure, he remained a devoted fan. He was also nicknamed 
+          <em>"OTU"</em> by friends, a moniker that stuck throughout his school years.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="year">2014-2018</span>
+        <h3>Academic Pressure & Growth</h3>
+        <p>
+          As the first son of a lawyer and the son of a school director, expectations were extraordinarily high. 
+          Abdulhaq dealt with academic pressure from an early age, but he adapted quickly and thrived under the weight 
+          of these expectations.
+        </p>
+        <p>
+          His brilliance was evident to everyone around him. He represented his school in numerous academic quizzes 
+          and competitions, often emerging victorious. Teachers frequently described him as <em>"a rare genius"</em> 
+          and marveled at his intellectual capacity at such a young age.
+        </p>
+        <p>
+          He graduated from primary school as the youngest student in his school's history and was part of the pioneer 
+          set of <strong>ALKAWTHAR EXCELLENT PRIVATE SCHOOL (ALKS)</strong>, an institution that would shape his early 
+          academic trajectory.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="year">2018-2023</span>
+        <h3>Secondary School Years</h3>
+        <p>
+          Junior secondary school was relatively smooth, though significantly disrupted by the COVID-19 pandemic and 
+          subsequent lockdowns. During this period, Abdulhaq continued to study independently, never allowing external 
+          circumstances to derail his academic momentum.
+        </p>
+        <p>
+          Senior secondary school introduced a new level of rigor. For the first time, Abdulhaq encountered subjects 
+          that demanded sustained effort: Physics, Chemistry, Further Mathematics, and Biology. These subjects challenged 
+          him in ways he had never experienced before, forcing him to develop new study strategies and deepen his discipline.
+        </p>
+        <p>
+          During this period, he also discovered his talent for writing. He penned poems and short novels, expressing 
+          his thoughts and emotions through creative storytelling. Writing became an outlet for his introspective nature.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="year">2024-2025</span>
+        <h3>University Milestones</h3>
+        <p>
+          At the age of 15, while still in secondary school, Abdulhaq wrote the Joint Admissions and Matriculation Board 
+          (JAMB) examination—a feat that demonstrated his academic readiness far ahead of his peers.
+        </p>
+        <p>
+          He gained admission to the prestigious <strong>University of Ilorin</strong> to study Doctor of Physiotherapy. 
+          He passed his West African Examinations Council (WAEC) exams with <strong>eight distinctions</strong> and his 
+          National Examinations Council (NECO) exams with outstanding A's across the board.
+        </p>
+        <p>
+          He officially gained admission at the age of <strong>16 years and 34 days</strong>, making him one of the 
+          youngest students in his cohort. This remarkable achievement earned him the legendary title 
+          <strong>"THYWIZARD"</strong> among his peers—a name that would come to define his reputation as a prodigy.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="year">2023-Present</span>
+        <h3>Coding Career</h3>
+        <p>
+          Abdulhaq's journey into programming began in Senior Secondary 1 (SS1) when his computer science teacher—a 
+          professional web developer—introduced the class to Java. She demonstrated live coding, showing how lines of 
+          text could transform into functional software and websites.
+        </p>
+        <p>
+          That moment ignited a fire within him. Inspired and curious, he taught himself HTML and CSS independently. 
+          At the age of 14, he created his first tool application, <strong>HAQTOOL</strong>—a functional project that 
+          marked the beginning of his coding journey.
+        </p>
+        <p>
+          Despite lacking access to a personal laptop for years—a significant obstacle for any aspiring programmer—he 
+          persevered. He continued learning through mobile devices and borrowed computers, never allowing limited resources 
+          to extinguish his ambition.
+        </p>
+        <p>
+          During his 100-level year at the University of Ilorin, he finally gained access to better resources and built 
+          <strong>HAQPAY</strong>, a fintech application inspired by his curiosity about mobile payment platforms like OPAY. 
+          Shortly after, he developed <strong>Cruise World</strong>, a social media platform, and went on to create numerous 
+          other projects.
+        </p>
+        <p>
+          He hosts his work on GitHub, where his repositories showcase his technical growth and commitment to open-source 
+          contribution. His projects have earned him recognition and awards, cementing his status as one of Nigeria's 
+          youngest and most promising programmers.
+        </p>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <section class="section-header">
+      <h2>Notable Achievements</h2>
+      <p>Milestones that define the legend of THYWIZARD</p>
+    </section>
+
+    <div class="achievement-grid">
+      <div class="achievement">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-content">
+          <h4>Youngest University Admit</h4>
+          <p>Gained admission to University of Ilorin at 16 years and 34 days old</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="achievement-icon">💻</div>
+        <div class="achievement-content">
+          <h4>HAQPAY Fintech App</h4>
+          <p>Built a fully functional fintech application during his first year of university</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="achievement-icon">🌐</div>
+        <div class="achievement-content">
+          <h4>Cruise World Platform</h4>
+          <p>Developed a social media platform showcasing advanced programming skills</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="achievement-icon">📚</div>
+        <div class="achievement-content">
+          <h4>8 WAEC Distinctions</h4>
+          <p>Achieved exceptional results in his West African Examinations</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="achievement-icon">⚡</div>
+        <div class="achievement-content">
+          <h4>Self-Taught Programmer</h4>
+          <p>Mastered coding independently without formal computer science education</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="achievement-icon">✍️</div>
+        <div class="achievement-content">
+          <h4>Creative Writer</h4>
+          <p>Authored poems and novels during secondary school, showcasing literary talent</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+      <div class="section-header">
+        <h2>Visual Chronicle</h2>
+        <p>Capturing the journey of THYWIZARD</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="photo-card">
+          <img src="image1.jpg" alt="Abdulhaq - Professional Portrait">
+          <div class="photo-caption">The Professional</div>
+        </div>
+
+        <div class="photo-card">
+          <img src="image2.jpg" alt="Abdulhaq Coding">
+          <div class="photo-caption">The Developer at Work</div>
+        </div>
+
+        <div class="photo-card">
+          <img src="image3.jpg" alt="Abdulhaq - Early Days">
+          <div class="photo-caption">The Journey Begins</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Life -->
+    <section class="section-header" style="margin-top: 80px;">
+      <h2>The Person Behind The Legend</h2>
+      <p>Understanding Abdulhaq beyond the achievements</p>
+    </section>
+
+    <div class="card">
+      <h3>Personal Life & Character</h3>
+      <p>
+        Abdulhaq lives a calm, disciplined, and purposeful life. He is a devout Muslim who takes his faith seriously 
+        and speaks Arabic at a conversational level. Though born and raised in Lagos State, his ancestral roots trace 
+        back to Igbomina, Kwara State, in the Yoruba region of Nigeria.
+      </p>
+      <p>
+        He is a passionate <strong>Arsenal Football Club</strong> supporter—a die-hard fan who never misses a match. 
+        Despite being unable to play football regularly during his childhood, his love for the sport has only grown stronger.
+      </p>
+      <p>
+        His hobbies include reading extensively across various subjects, playing video games, and writing creatively. 
+        He is introspective by nature, often spending time in deep thought and reflection.
+      </p>
+      <p>
+        Those who know him describe him as gentle, humble, and purpose-driven. He avoids unnecessary conflict and does 
+        everything possible to stay out of trouble. He has a strong moral compass and deeply condemns blasphemy and selfishness.
+      </p>
+      <p>
+        As an introvert, he doesn't socialize frequently but maintains meaningful relationships with those close to him. 
+        He is a true student of knowledge, always seeking to learn and grow. His determination to fulfill his mission 
+        is unwavering, and his focus is unshakeable.
+      </p>
+    </div>
+
+    <!-- Secret Section -->
+    <details class="secret-box">
+      <summary>Top Secret — Click to Reveal</summary>
+      <div class="secret-content">
+        <p>🤫 He's an <strong>introvert</strong> who thrives in solitude.</p>
+        <p>🍔 He's an absolute <strong>foodie</strong>—good food is his weakness.</p>
+        <p>📖 He's obsessed with learning and reads voraciously across all subjects.</p>
+      </div>
+    </details>
+
+    <!-- Closing Statement -->
+    <div class="card" style="text-align: center; margin-top: 60px;">
+      <h3>The Journey Continues</h3>
+      <p>
+        Abdulhaq AbdulGaniy Opeyemi—known to the world as <strong>THYWIZARD</strong>—is still at the beginning of 
+        his journey. His story is one of relentless ambition, unwavering discipline, and extraordinary potential.
+      </p>
+      <p>
+        As he continues to advance in his academic and professional career, the world watches with anticipation. 
+        We pray that Almighty Allah continues to bless him, protect him, guide him, and grant him all his heart's desires.
+      </p>
+      <p style="font-size: 1.2rem; color: var(--primary); margin-top: 20px;">
+        <strong>Ameen. 🤲</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 — THYWIZARD. All chronicles preserved.</p>
+    <p>Built with dedication, passion, and purpose.</p>
+    <div class="footer-links">
+      <a href="https://github.com/Haqtechs" title="GitHub">GitHub</a>
+      <a href="https://www.facebook.com/profile.php?id=61578239873695" title="Facebook">Facebook</a>
+      <a href="https://x.com/ThyrealWizard" title="Twitter">Twitter</a>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+
